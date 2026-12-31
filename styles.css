@@ -1109,9 +1109,17 @@ button {
   margin-top: var(--space-8);
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: 130px;
+  grid-auto-rows: clamp(40px, 6.5vw, 78px);
   gap: var(--space-3);
 }
+
+.work-group-title {
+  margin: var(--space-9) 0 0;
+  font-size: var(--fs-112);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.work-group-title + .work-gallery { margin-top: var(--space-5); }
 
 .work-tile {
   position: relative;
@@ -1156,28 +1164,19 @@ button {
   opacity: 1;
 }
 
-.work-tile[data-span="wide"]   { grid-column: span 6; grid-row: span 3; }
-.work-tile[data-span="tall"]   { grid-column: span 4; grid-row: span 4; }
-.work-tile[data-span="square"] { grid-column: span 4; grid-row: span 3; }
-.work-tile[data-span="small"]  { grid-column: span 3; grid-row: span 2; }
+/* Rows are land + port + port, or three thirds, so they always close up */
+.work-tile[data-span="land"]  { grid-column: span 6; grid-row: span 4; }
+.work-tile[data-span="port"]  { grid-column: span 3; grid-row: span 4; }
+.work-tile[data-span="third"] { grid-column: span 4; grid-row: span 3; }
 
-@media (max-width: 900px) {
-  .work-gallery {
-    grid-template-columns: repeat(6, 1fr);
-    grid-auto-rows: 110px;
-  }
-  .work-tile[data-span="wide"]   { grid-column: span 6; grid-row: span 3; }
-  .work-tile[data-span="tall"]   { grid-column: span 3; grid-row: span 4; }
-  .work-tile[data-span="square"] { grid-column: span 3; grid-row: span 3; }
-  .work-tile[data-span="small"]  { grid-column: span 3; grid-row: span 2; }
-}
-@media (max-width: 520px) {
-  .work-gallery {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 220px;
-  }
-  .work-tile,
-  .work-tile[data-span] { grid-column: 1 / -1; grid-row: span 1; }
+/* Phones: wide pictures take the row, the rest pair up */
+@media (max-width: 600px) {
+  .work-gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 26vw; }
+  .work-tile[data-span="land"]  { grid-column: 1 / -1; grid-row: span 2; }
+  .work-tile[data-span="port"]  { grid-column: span 1; grid-row: span 2; }
+  .work-tile[data-span="third"] { grid-column: span 1; grid-row: span 1; }
+  .work-tile[data-span="land"] + .work-tile[data-span="third"],
+  .work-tile[data-span="port"] + .work-tile[data-span="third"] { grid-column: 1 / -1; grid-row: span 2; }
 }
 
 /* Lightbox (shared) */
