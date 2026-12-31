@@ -494,6 +494,27 @@ button {
 .hero-eyebrow { color: var(--color-brand); margin-bottom: var(--space-7); }
 .hero-eyebrow::before { display: none; }
 .hero-eyebrow { padding-left: 0; }
+/* The padding makes a thumb-sized tap area; the negative margin keeps the line where it was */
+.hero-link {
+  display: inline-block;
+  padding: 14px 10px;
+  margin: -14px -10px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--t-fast) var(--ease-out);
+}
+.hero-link:hover { text-decoration-color: currentColor; }
+/* On a phone the line wraps: space the rows so one link's tap area never covers another */
+@media (max-width: 640px) {
+  .hero-eyebrow { line-height: 36px; margin-bottom: calc(var(--space-7) - 8px); }
+  .hero-link { padding-block: 4px; margin-block: -4px; }
+  .why-us { scroll-margin-top: 32px; } /* keeps its label clear of the fixed header */
+}
+/* Clear of the fixed header when a link jumps to a service */
+.services-tabs > li { scroll-margin-top: 96px; }
 
 .hero-title {
   font-size: clamp(2.75rem, 6vw, 4.5rem);

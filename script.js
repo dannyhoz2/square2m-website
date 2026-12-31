@@ -25,6 +25,7 @@ function init() {
   runHeroEntrance();
   setupServicesTabs();
   setupServicesAccordion();
+  setupServiceLinks();
   setupForm();
   wireTodoLinks();
   setupLightbox();
@@ -59,7 +60,7 @@ function setupNavScrollState() {
 }
 
 function setupSmoothAnchors() {
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  document.querySelectorAll('a[href^="#"]:not([data-service])').forEach((a) => {
     a.addEventListener('click', (e) => {
       const href = a.getAttribute('href');
       if (!href || href === '#') return;
@@ -282,6 +283,31 @@ function setupServicesAccordion() {
       if (window.innerWidth > 1024) return;
       const open = li.classList.toggle('is-open');
       acc.hidden = !open;
+    });
+  });
+}
+
+/* ---------- links that open one service (hero line) ---------- */
+function setupServiceLinks() {
+  document.querySelectorAll('a[data-service]').forEach((a) => {
+    const tab = document.getElementById(`svc-tab-${a.dataset.service}`);
+    const item = tab && tab.closest('li');
+    if (!item) return;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const accordion = window.innerWidth <= 1024;
+      if (accordion) {
+        // Close every item first, so the click below always opens the one asked for
+        document.querySelectorAll('.services-tabs > li').forEach((li) => {
+          li.classList.remove('is-open');
+          const acc = li.querySelector('.service-accordion');
+          if (acc) acc.hidden = true;
+        });
+      }
+      tab.click();
+      const target = accordion ? item : document.getElementById('services');
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      tab.focus({ preventScroll: true });
     });
   });
 }
