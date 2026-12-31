@@ -675,12 +675,20 @@ button {
   transition: color var(--t-fast) var(--ease-out);
   position: relative;
 }
-.service-tab:hover,
-.service-tab:hover .service-name,
-.service-tab.is-active,
-.service-tab.is-active .service-name,
-.services-tabs > li.is-open .service-tab,
-.services-tabs > li.is-open .service-name { color: var(--color-brand); }
+/* Only the open service is highlighted. Wide screens show the active tab's panel;
+   at 1024px and below the list is an accordion, where .is-open marks what is open. */
+@media (hover: hover) {
+  .service-tab:hover,
+  .service-tab:hover .service-name { color: var(--color-brand); }
+}
+@media (min-width: 1024.02px) {
+  .service-tab.is-active,
+  .service-tab.is-active .service-name { color: var(--color-brand); }
+}
+@media (max-width: 1024px) {
+  .services-tabs > li.is-open .service-tab,
+  .services-tabs > li.is-open .service-name { color: var(--color-brand); }
+}
 .service-tab.is-active::before {
   content: '';
   position: absolute;
