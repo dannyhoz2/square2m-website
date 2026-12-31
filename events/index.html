@@ -27,7 +27,7 @@
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
 
-  <link rel="stylesheet" href="../styles.css?v=20261229" />
+  <link rel="stylesheet" href="../styles.css?v=20261230" />
 
   <!-- Events-page-specific styles. Designed to layer on top of styles.css tokens. -->
   <style>
@@ -325,7 +325,7 @@
       margin-top: var(--space-8);
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: 120px;
+      grid-auto-rows: clamp(40px, 6.5vw, 78px);
       gap: var(--space-3);
     }
 
@@ -335,6 +335,8 @@
       border-radius: var(--radius-3);
       background: var(--color-surface-alt);
       cursor: zoom-in;
+      border: 0;
+      padding: 0;
     }
     .gallery-item img {
       width: 100%;
@@ -366,29 +368,19 @@
       opacity: 1;
     }
 
-    /* Asymmetric 12-col grid spans for editorial feel */
-    .gallery-item[data-span="wide"]   { grid-column: span 6; grid-row: span 3; }
-    .gallery-item[data-span="tall"]   { grid-column: span 4; grid-row: span 4; }
-    .gallery-item[data-span="square"] { grid-column: span 4; grid-row: span 3; }
-    .gallery-item[data-span="small"]  { grid-column: span 3; grid-row: span 2; }
+    /* Rows are land + port + port, or three thirds, so they always close up */
+    .gallery-item[data-span="land"]  { grid-column: span 6; grid-row: span 4; }
+    .gallery-item[data-span="port"]  { grid-column: span 3; grid-row: span 4; }
+    .gallery-item[data-span="third"] { grid-column: span 4; grid-row: span 3; }
 
-    @media (max-width: 900px) {
-      .gallery-grid {
-        grid-template-columns: repeat(6, 1fr);
-        grid-auto-rows: 100px;
-      }
-      .gallery-item[data-span="wide"]   { grid-column: span 6; grid-row: span 3; }
-      .gallery-item[data-span="tall"]   { grid-column: span 3; grid-row: span 4; }
-      .gallery-item[data-span="square"] { grid-column: span 3; grid-row: span 3; }
-      .gallery-item[data-span="small"]  { grid-column: span 3; grid-row: span 2; }
-    }
-    @media (max-width: 520px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
-        grid-auto-rows: 200px;
-      }
-      .gallery-item,
-      .gallery-item[data-span] { grid-column: 1 / -1; grid-row: span 1; }
+    /* Phones: wide pictures take the row, the rest pair up */
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 26vw; }
+      .gallery-item[data-span="land"]  { grid-column: 1 / -1; grid-row: span 2; }
+      .gallery-item[data-span="port"]  { grid-column: span 1; grid-row: span 2; }
+      .gallery-item[data-span="third"] { grid-column: span 1; grid-row: span 1; }
+      .gallery-item[data-span="land"] + .gallery-item[data-span="third"],
+      .gallery-item[data-span="port"] + .gallery-item[data-span="third"] { grid-column: 1 / -1; grid-row: span 2; }
     }
 
     /* ============ Lightbox ============ */
@@ -694,64 +686,120 @@
         </p>
 
         <div class="gallery-grid" role="list">
-          <button class="gallery-item" role="listitem" data-span="wide" data-caption="Backyard wedding ceremony" type="button">
+          <button class="gallery-item" role="listitem" data-span="land" data-caption="Backyard wedding ceremony" type="button">
             <img src="../images/gallery/wedding-ceremony-arch.jpg"
                  alt="Backyard wedding ceremony with a floral arch and rows of cross-back chairs decorated with baby's breath"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="tall" data-caption="Bar mitzvah dinner - blues &amp; yellows" type="button">
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Garden dinner under lanterns" type="button">
+            <img src="../images/gallery/garden-long-table.jpg"
+                 srcset="../images/gallery/garden-long-table-900.jpg 675w, ../images/gallery/garden-long-table.jpg 1125w"
+                 sizes="(max-width: 600px) 46vw, 24vw"
+                 alt="Long white garden table with greenery, daisies and wooden chairs under green and white paper lanterns"
+                 loading="lazy" width="1125" height="1500" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Branch centerpiece" type="button">
+            <img src="../images/gallery/floral-branch-centerpiece.jpg"
+                 srcset="../images/gallery/floral-branch-centerpiece-900.jpg 675w, ../images/gallery/floral-branch-centerpiece.jpg 1125w"
+                 sizes="(max-width: 600px) 46vw, 24vw"
+                 alt="Tall silver branch centerpiece with hanging glass globes above pink and white flowers"
+                 loading="lazy" width="1125" height="1500" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="third" data-caption="Bar mitzvah dinner - blues &amp; yellows" type="button">
             <img src="../images/gallery/mitzvah-tablescape-blue.jpg"
                  alt="Bar mitzvah dinner tablescape with blue and yellow florals, blue chargers, and gold flatware"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Personalized blessing card" type="button">
+          <button class="gallery-item" role="listitem" data-span="third" data-caption="Personalized blessing card" type="button">
             <img src="../images/gallery/mitzvah-blessing-card.jpg"
                  alt="Custom Hebrew and English bar mitzvah blessing card on a blue plate with two forks"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Outdoor wedding tablescape" type="button">
-            <img src="../images/gallery/wedding-tablescape-blue.jpg"
-                 alt="Long outdoor table set with blue, yellow, and white florals and sage chiffon runner"
-                 loading="lazy" width="1600" height="1067" />
-          </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Cocktails &amp; string lights" type="button">
-            <img src="../images/gallery/corporate-cocktail-evening.jpg"
-                 alt="Outdoor evening cocktail event with string lights, wood tables, and white floral arrangements"
-                 loading="lazy" width="1600" height="1067" />
-          </button>
-          <button class="gallery-item" role="listitem" data-span="tall" data-caption="Kids on the dance floor" type="button">
+          <button class="gallery-item" role="listitem" data-span="third" data-caption="Kids on the dance floor" type="button">
             <img src="../images/gallery/mitzvah-dance-floor.jpg"
                  alt="Children playing with a soccer ball on a mirrored dance floor at a bat mitzvah"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Bar mitzvah dinner setup" type="button">
-            <img src="../images/gallery/mitzvah-dinner-wide.jpg"
-                 alt="Wide view of long bar mitzvah dinner tables with blue and white florals and white folding chairs"
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Wedding welcome mirror" type="button">
+            <img src="../images/gallery/wedding-welcome-mirror.jpg"
+                 srcset="../images/gallery/wedding-welcome-mirror-900.jpg 675w, ../images/gallery/wedding-welcome-mirror.jpg 1125w"
+                 sizes="(max-width: 600px) 46vw, 24vw"
+                 alt="Arched mirror with white hand lettering welcoming guests to a wedding, set among garden shrubs"
+                 loading="lazy" width="1125" height="1500" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Calla lily place setting" type="button">
+            <img src="../images/gallery/garden-place-setting.jpg"
+                 srcset="../images/gallery/garden-place-setting-900.jpg 675w, ../images/gallery/garden-place-setting.jpg 1125w"
+                 sizes="(max-width: 600px) 46vw, 24vw"
+                 alt="Place setting with a menu and a white calla lily tied in green ribbon, gold cutlery and ribbed glasses"
+                 loading="lazy" width="1125" height="1500" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="land" data-caption="Outdoor wedding tablescape" type="button">
+            <img src="../images/gallery/wedding-tablescape-blue.jpg"
+                 alt="Long outdoor table set with blue, yellow, and white florals and sage chiffon runner"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Personal photo cubes" type="button">
-            <img src="../images/gallery/private-photo-cubes.jpg"
-                 alt="Family photo cubes and a small white birdcage on a wood table with yellow flowers"
+          <button class="gallery-item" role="listitem" data-span="land" data-caption="The party in full swing" type="button">
+            <img src="../images/gallery/party-dance-floor.jpg"
+                 srcset="../images/gallery/party-dance-floor-900.jpg 900w, ../images/gallery/party-dance-floor.jpg 1500w"
+                 sizes="(max-width: 600px) 92vw, 48vw"
+                 alt="Guests crowding the dance floor beneath greenery chandeliers and purple light, with flower-filled tables in front"
+                 loading="lazy" width="1500" height="1125" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="land" data-caption="Cocktails &amp; string lights" type="button">
+            <img src="../images/gallery/corporate-cocktail-evening.jpg"
+                 alt="Outdoor evening cocktail event with string lights, wood tables, and white floral arrangements"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Backyard dinner setup" type="button">
-            <img src="../images/gallery/private-dinner-florals.jpg"
-                 alt="Private dinner setup with white florals and stacked plates on a long wooden table"
+          <button class="gallery-item" role="listitem" data-span="land" data-caption="Yakira at the table" type="button">
+            <img src="../images/gallery/yakira-setup.jpg"
+                 alt="Yakira lighting candles at an outdoor dinner setup with yellow florals"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Chef-led dinner party" type="button">
-            <img src="../images/gallery/private-chef-dinner.jpg"
-                 alt="Indoor dinner party with chefs working in an open kitchen and a buffet of family-style dishes"
-                 loading="lazy" width="1600" height="1067" />
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Spring florals, end to end" type="button">
+            <img src="../images/gallery/floral-long-table.jpg"
+                 srcset="../images/gallery/floral-long-table-900.jpg 675w, ../images/gallery/floral-long-table.jpg 1125w"
+                 sizes="(max-width: 600px) 46vw, 24vw"
+                 alt="Long wooden table lined with pink and white flowers, green velvet napkins and glass plates"
+                 loading="lazy" width="1125" height="1500" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Cocktail station detail" type="button">
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Cocktail station detail" type="button">
             <img src="../images/gallery/private-cocktail-station.jpg"
                  alt="Crystal cocktail station with dried roses, daisies, and a metal shaker mid-pour"
                  loading="lazy" width="1600" height="1067" />
           </button>
-          <button class="gallery-item" role="listitem" data-span="square" data-caption="Yakira at the table" type="button">
-            <img src="../images/gallery/yakira-setup.jpg"
-                 alt="Yakira lighting candles at an outdoor dinner setup with yellow florals"
+          <button class="gallery-item" role="listitem" data-span="third" data-caption="Bar mitzvah dinner setup" type="button">
+            <img src="../images/gallery/mitzvah-dinner-wide.jpg"
+                 alt="Wide view of long bar mitzvah dinner tables with blue and white florals and white folding chairs"
+                 loading="lazy" width="1600" height="1067" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="third" data-caption="Personal photo cubes" type="button">
+            <img src="../images/gallery/private-photo-cubes.jpg"
+                 alt="Family photo cubes and a small white birdcage on a wood table with yellow flowers"
+                 loading="lazy" width="1600" height="1067" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="third" data-caption="Chef-led dinner party" type="button">
+            <img src="../images/gallery/private-chef-dinner.jpg"
+                 alt="Indoor dinner party with chefs working in an open kitchen and a buffet of family-style dishes"
+                 loading="lazy" width="1600" height="1067" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Final touches" type="button">
+            <img src="../images/gallery/garden-table-setup.jpg"
+                 srcset="../images/gallery/garden-table-setup-900.jpg 675w, ../images/gallery/garden-table-setup.jpg 1125w"
+                 sizes="(max-width: 600px) 46vw, 24vw"
+                 alt="Sunlit table with folded napkins, greenery and daisies while the last details are checked behind it"
+                 loading="lazy" width="1125" height="1500" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="port" data-caption="Menu and favor at every seat" type="button">
+            <img src="../images/gallery/floral-place-setting.jpg"
+                 srcset="../images/gallery/floral-place-setting-900.jpg 675w, ../images/gallery/floral-place-setting.jpg 1125w"
+                 sizes="(max-width: 600px) 46vw, 24vw"
+                 alt="Glass plate with a floral menu card and a small favor bag beside roses, moss and a green goblet"
+                 loading="lazy" width="1125" height="1500" />
+          </button>
+          <button class="gallery-item" role="listitem" data-span="land" data-caption="Backyard dinner setup" type="button">
+            <img src="../images/gallery/private-dinner-florals.jpg"
+                 alt="Private dinner setup with white florals and stacked plates on a long wooden table"
                  loading="lazy" width="1600" height="1067" />
           </button>
         </div>
